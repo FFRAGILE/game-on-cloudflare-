@@ -1,0 +1,28 @@
+# wrangler.toml - فایل پیکربندی سرور کلودفلر
+
+name = "miniasal-gamebot"
+main = "src/entry.py"
+compatibility_date = "2024-03-18"
+compatibility_flags = ["python_workers"]
+
+[[kv_namespaces]]
+binding = "GAME_KV"
+id = "b596f29d506e47efb5e236ac837d47ff"
+
+# ─── تنظیمات مانیتورینگ و ثبت لاگ زنده کلودفلر ───
+[observability]
+enabled = false
+head_sampling_rate = 1
+
+[observability.logs]
+enabled = true
+head_sampling_rate = 1
+persist = true
+invocation_logs = true
+
+[observability.traces]
+enabled = false
+persist = true
+head_sampling_rate = 1
+
+
